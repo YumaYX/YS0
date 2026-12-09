@@ -1,1 +1,4 @@
 {{ prime_user }} ALL=(ALL) ALL
+
+# Allow package updates without a sudo password
+{{ prime_user }} ALL=(ALL) NOPASSWD: /usr/bin/dnf update, /usr/bin/dnf update -y, /usr/bin/dnf -y update
