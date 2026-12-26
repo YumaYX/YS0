@@ -30,6 +30,7 @@
       - make
       - vim
       - jq
+      - rsync
       - cronie
       - "@Development Tools"
     state: present
