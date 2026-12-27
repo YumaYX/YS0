@@ -19,6 +19,7 @@
     - ruby
     - ys1
     - samba
+    - gui
     - role: kvm
       when: virt_check.stdout == "none"
       ignore_errors: true
