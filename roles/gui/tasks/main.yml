@@ -3,3 +3,32 @@
   ansible.builtin.dnf:
     name: "@Server with GUI"
     state: present
+
+- name: Install Japanese language packs
+  ansible.builtin.dnf:
+    name:
+      - langpacks-ja
+      - glibc-langpack-ja.x86_64
+    state: present
+
+- name: Check current localectl settings
+  ansible.builtin.command: localectl
+  register: localectl_status
+  changed_when: false
+
+- name: Set system locale to ja_JP.utf8
+  ansible.builtin.command: localectl set-locale LANG=ja_JP.utf8
+  changed_when: true
+  when: "'lang=ja_jp.utf8' not in (localectl_status.stdout | lower)"
+
+- name: Set Japanese keyboard layout
+  ansible.builtin.command: localectl set-keymap jp106
+  changed_when: true
+  when: "'VC Keymap: jp106' not in localectl_status.stdout"
+
+- name: Install Japanese input method and firmware
+  ansible.builtin.dnf:
+    name:
+      - ibus-anthy
+      - atheros-firmware
+    state: present
