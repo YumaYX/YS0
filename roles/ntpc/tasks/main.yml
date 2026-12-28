@@ -1,0 +1,54 @@
+---
+- name: Install chrony
+  ansible.builtin.dnf:
+    name: chrony
+    state: present
+
+- name: Enable and start chronyd
+  ansible.builtin.systemd_service:
+    name: chronyd
+    enabled: true
+    state: started
+
+- name: Step system clock
+  ansible.builtin.command: chronyc -a makestep
+  changed_when: false
+
+- name: Wait for chrony to settle
+  ansible.builtin.pause:
+    seconds: 2
+
+- name: Gather chrony sources
+  ansible.builtin.command: chronyc sources
+  register: chrony_sources
+  changed_when: false
+
+- name: Get NTP status
+  ansible.builtin.command: timedatectl show -p NTP --value
+  register: ntp_status
+  changed_when: false
+
+- name: Enable NTP synchronization
+  ansible.builtin.command: timedatectl set-ntp 1
+  when: ntp_status.stdout != "yes"
+  changed_when: true
+
+- name: Get RTC setting
+  ansible.builtin.command: timedatectl show -p LocalRTC --value
+  register: local_rtc
+  changed_when: false
+
+- name: Set RTC to UTC
+  ansible.builtin.command: timedatectl set-local-rtc 0
+  when: local_rtc.stdout != "no"
+  changed_when: true
+
+- name: Get timezone
+  ansible.builtin.command: timedatectl show -p Timezone --value
+  register: current_timezone
+  changed_when: false
+
+- name: Set timezone to Asia/Tokyo
+  ansible.builtin.command: timedatectl set-timezone Asia/Tokyo
+  when: current_timezone.stdout != "Asia/Tokyo"
+  changed_when: true
