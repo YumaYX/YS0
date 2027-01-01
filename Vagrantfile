@@ -6,8 +6,8 @@ Vagrant.configure('2') do |config|
   config.vm.network :private_network, ip:"172.17.64.2"
   config.vm.provider('libvirt') do |vb|
     vb.video_type = "virtio"
-    vb.memory = 1024 * 8
-    vb.cpus = 4
+    vb.memory = 1024 * 4
+    vb.cpus = 8
   end
   config.vm.provision "shell", inline: <<-SHELL
     sudo dnf -y install make
