@@ -30,7 +30,7 @@
     group: "{{ prime_user }}"
     mode: "0700"
 
-- name: Generate an ED25519 SSH key
+- name: Generate an ECDSA SSH key
   community.crypto.openssh_keypair:
     path: /home/{{ prime_user }}/.ssh/id_ecdsa
     type: ecdsa
