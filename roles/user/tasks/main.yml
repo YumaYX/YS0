@@ -32,8 +32,9 @@
 
 - name: Generate an ED25519 SSH key
   community.crypto.openssh_keypair:
-    path: /home/{{ prime_user }}/.ssh/id_ed25519
-    type: ed25519
+    path: /home/{{ prime_user }}/.ssh/id_ecdsa
+    type: ecdsa
+    size: 384
     passphrase: ""
     owner: "{{ prime_user }}"
     group: "{{ prime_user }}"
@@ -49,9 +50,9 @@
     group: "{{ prime_user }}"
     mode: "{{ item.mode }}"
   loop:
-    - path: /home/{{ prime_user }}/.ssh/id_ed25519
+    - path: /home/{{ prime_user }}/.ssh/id_ecdsa
       mode: "0600"
-    - path: /home/{{ prime_user }}/.ssh/id_ed25519.pub
+    - path: /home/{{ prime_user }}/.ssh/id_ecdsa.pub
       mode: "0644"
 
 - name: Authorize the generated public key
