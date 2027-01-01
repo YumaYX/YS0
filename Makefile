@@ -2,7 +2,7 @@ export UV_PYTHON_INSTALL_DIR := /tmp/uv/python
 
 UV := $(HOME)/.local/bin/uv
 ENV_VARS := sudo -E LANG=C
-ANSIBLE_CMD := ansible-playbook -i localhost, -c local
+ANSIBLE_CMD := ansible-playbook -v -i localhost, -c local
 
 .DEFAULT_GOAL := help
 .PHONY: help all install local test pxe vagrant clean
